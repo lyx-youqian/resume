@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>刘岩希 · 简历</title>
+  <style>
+    /* ---------- 全局重置 & 变量 ---------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    :root {
+      --bg: #f6f8fc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --text-secondary: #475569;
+      --border: #e2e8f0;
+      --primary: #4f46e5;
+      --primary-soft: #818cf8;
+      --primary-glow: rgba(79, 70, 229, 0.12);
+      --shadow: 0 12px 30px -10px rgba(0,0,0,0.08), 0 4px 12px rgba(0,0,0,0.03);
+      --radius: 20px;
+      --transition: 0.2s ease;
+    }
+    [data-theme="dark"] {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --border: #334155;
+      --primary: #818cf8;
+      --primary-soft: #a5b4fc;
+      --primary-glow: rgba(129, 140, 248, 0.15);
+      --shadow: 0 12px 30px -10px rgba(0,0,0,0.6);
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      transition: background var(--transition), color var(--transition);
+      line-height: 1.6;
+      padding: 0 20px 80px;
+    }
+    a { color: var(--primary); text-decoration: none; }
+    .container { max-width: 1200px; margin: 0 auto; }
+
+    /* ---------- 导航 ---------- */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(14px) saturate(1.4);
+      background: rgba(246, 248, 252, 0.7);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 0;
+      margin-bottom: 32px;
+      transition: background var(--transition), border var(--transition);
+    }
+    [data-theme="dark"] .navbar {
+      background: rgba(15, 23, 42, 0.8);
+    }
+    .navbar .container {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 20px;
+    }
+    .navbar .name {
+      font-weight: 700;
+      font-size: 1.3rem;
+      letter-spacing: -0.3px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-soft));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+    .nav-links a {
+      color: var(--text-secondary);
+      transition: color 0.15s;
+      border-bottom: 2px solid transparent;
+      padding-bottom: 4px;
+    }
+    .nav-links a:hover { color: var(--primary); border-bottom-color: var(--primary); }
+    .navbar-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .navbar-actions button {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 40px;
+      padding: 6px 14px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .navbar-actions button:hover {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+      box-shadow: 0 8px 18px -8px var(--primary-glow);
+    }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 36px 40px;
+      margin-bottom: 40px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      transition: background var(--transition), border var(--transition);
+    }
+    .hero-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+      align-items: center;
+    }
+    .hero-avatar {
+      flex: 0 0 120px;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 4px solid var(--primary-soft);
+      box-shadow: 0 12px 28px -8px var(--primary-glow);
+      background: var(--bg);
+      transition: border var(--transition);
+    }
+    .hero-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .hero-text { flex: 2 1 300px; }
+    .hero-text h1 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      margin-bottom: 6px;
+    }
+    .hero-text .subhead {
+      color: var(--text-secondary);
+      font-size: 1.1rem;
+      margin-bottom: 14px;
+    }
+    .hero-text p {
+      color: var(--text-secondary);
+      max-width: 600px;
+      margin-bottom: 18px;
+    }
+    .badge-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 12px 0 16px;
+    }
+    .badge {
+      background: var(--primary-glow);
+      color: var(--primary);
+      padding: 4px 16px;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      border: 1px solid rgba(79,70,229,0.15);
+    }
+    .hero-contact {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px 24px;
+      margin-top: 8px;
+    }
+    .hero-contact a, .hero-contact span {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .hero-contact .copy-btn {
+      background: none;
+      border: none;
+      color: var(--primary);
+      cursor: pointer;
+      font-size: 0.8rem;
+      padding: 2px 8px;
+      border-radius: 30px;
+      background: var(--primary-glow);
+    }
+    .hero-contact .copy-btn:hover { background: var(--primary); color: white; }
+
+    /* ---------- 亮点成果 ---------- */
+    .highlights {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px,1fr));
+      gap: 18px;
+      margin-bottom: 40px;
+    }
+    .highlight-card {
+      background: var(--card);
+      padding: 20px 18px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      transition: all 0.2s;
+      text-align: center;
+    }
+    .highlight-card:hover { transform: translateY(-4px); box-shadow: 0 18px 30px -12px var(--primary-glow); }
+    .highlight-card .number {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1.2;
+    }
+    .highlight-card .label { color: var(--text-secondary); font-size: 0.85rem; }
+
+    /* ---------- 通用卡片 ---------- */
+    .section-title {
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin: 40px 0 20px;
+      letter-spacing: -0.3px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .section-title span { background: var(--primary); width: 6px; height: 30px; border-radius: 10px; display: inline-block; }
+
+    /* Tabs */
+    .tabs-container {
+      background: var(--card);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      margin-bottom: 28px;
+      transition: background var(--transition);
+    }
+    .tab-nav {
+      display: flex;
+      gap: 4px;
+      padding: 16px 20px 0 20px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .tab-nav button {
+      background: transparent;
+      border: none;
+      padding: 10px 22px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      transition: all 0.15s;
+      border-radius: 12px 12px 0 0;
+    }
+    .tab-nav button:hover { color: var(--primary); background: var(--primary-glow); }
+    .tab-nav button.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+      background: var(--primary-glow);
+    }
+    .tab-panel {
+      padding: 24px 24px 28px;
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+    .tab-panel.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0.5; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* 经历卡片 */
+    .exp-item {
+      margin-bottom: 24px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+    .exp-item:last-child { border-bottom: 0; margin-bottom: 0; padding-bottom: 0; }
+    .exp-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 6px 12px;
+      margin-bottom: 8px;
+    }
+    .exp-header h3 { font-size: 1.15rem; font-weight: 700; }
+    .exp-header .meta { color: var(--text-secondary); font-size: 0.85rem; }
+    .exp-item ul { list-style: none; padding-left: 0; }
+    .exp-item li {
+      padding-left: 20px;
+      position: relative;
+      margin-bottom: 6px;
+      color: var(--text-secondary);
+    }
+    .exp-item li::before {
+      content: "▹";
+      position: absolute;
+      left: 0;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    /* 项目卡片 (grid) */
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px,1fr));
+      gap: 24px;
+    }
+    .project-card {
+      background: var(--bg);
+      border-radius: 16px;
+      padding: 20px 20px 22px;
+      border: 1px solid var(--border);
+      transition: all 0.2s;
+    }
+    .project-card:hover { transform: translateY(-6px); box-shadow: var(--shadow); border-color: var(--primary-soft); }
+    .project-card h4 { font-size: 1.1rem; margin-bottom: 6px; }
+    .project-card .tech {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 10px 0 12px;
+    }
+    .project-card .tech span {
+      background: var(--primary-glow);
+      color: var(--primary);
+      font-size: 0.7rem;
+      padding: 2px 12px;
+      border-radius: 30px;
+      font-weight: 500;
+    }
+    .project-card p { color: var(--text-secondary); font-size: 0.9rem; }
+
+    /* 技能矩阵 */
+    .skill-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px,1fr));
+      gap: 20px;
+      margin: 12px 0 8px;
+    }
+    .skill-item .skill-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+    .skill-bar {
+      height: 6px;
+      background: var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .skill-bar .fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--primary-soft));
+      border-radius: 10px;
+      width: 0%;
+    }
+
+    /* 教育 & 证书 */
+    .edu-cert {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px 50px;
+      background: var(--card);
+      padding: 28px 32px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      margin-top: 10px;
+    }
+    .edu-cert .block { flex: 1 1 200px; }
+    .edu-cert .block h3 { font-size: 1rem; margin-bottom: 8px; color: var(--primary); }
+    .edu-cert .block p { color: var(--text-secondary); margin-bottom: 4px; font-size: 0.95rem; }
+
+    /* 证书图片缩略 */
+    .cert-thumb {
+      margin-top: 12px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      max-width: 220px;
+      background: var(--bg);
+      transition: border var(--transition);
+    }
+    .cert-thumb img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .cert-thumb figcaption {
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      padding: 6px 10px;
+      background: var(--card);
+      border-top: 1px solid var(--border);
+    }
+
+    /* 页脚 */
+    .footer {
+      margin-top: 60px;
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 0.8rem;
+      border-top: 1px solid var(--border);
+      padding-top: 28px;
+    }
+
+    /* 打印样式 */
+    @media print {
+      body { padding: 0; background: white; color: black; }
+      .navbar, .navbar-actions, .no-print { display: none !important; }
+      .hero, .tabs-container, .edu-cert, .highlight-card { box-shadow: none; border: 1px solid #ddd; background: white; }
+      .project-card { background: #f9f9f9; }
+      .badge { background: #eef; }
+      .tab-panel { display: block !important; }
+      .tab-nav { display: none; }
+      .tabs-container { border: 1px solid #ccc; }
+      .hero-avatar { border-color: #aaa; }
+      .cert-thumb { border: 1px solid #ccc; max-width: 160px; }
+    }
+
+    /* 响应式 */
+    @media (max-width: 640px) {
+      .hero { padding: 24px 18px; }
+      .hero-text h1 { font-size: 1.8rem; }
+      .navbar .container { flex-direction: column; align-items: stretch; }
+      .nav-links { justify-content: center; gap: 12px; }
+      .navbar-actions { justify-content: center; }
+      .highlights { grid-template-columns: 1fr 1fr; }
+      .project-grid { grid-template-columns: 1fr; }
+      .hero-avatar { flex: 0 0 90px; width: 90px; height: 90px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+<div class="navbar" role="navigation" aria-label="主导航">
+  <div class="container">
+    <span class="name">刘岩希</span>
+    <div class="nav-links">
+      <a href="#hero">首页</a>
+      <a href="#highlights">亮点</a>
+      <a href="#exp">经历</a>
+      <a href="#projects">项目</a>
+      <a href="#skills">技能</a>
+      <a href="#edu">教育</a>
+    </div>
+    <div class="navbar-actions">
+      <button id="themeToggle" aria-label="切换深色/浅色模式">🌓 主题</button>
+      <button id="printBtn" aria-label="打印简历">🖨️ 打印</button>
+    </div>
+  </div>
+</div>
+
+<main class="container" id="mainContent">
+  <!-- 由 JS 渲染 -->
+</main>
+
+<footer class="footer container">
+  <p>© 2026 刘岩希 · 最后更新：2026年7月</p>
+</footer>
+
+<script>
+  (function(){
+    // ---------- 数据 ----------
+    const resume = {
+      name: "刘岩希",
+      phone: "13357786762",
+      email: "liuyanxi.stats@example.com",   // 占位，防爬
+      github: "github.com/yanxi-liu",
+      website: "yanxi.site",
+      address: "江苏省泰兴市",
+      intent: "数据分析 / 商业分析 / 统计建模 方向实习",
+      summary: "统计学大一学生，班长，具备 Python 数据分析、AI 模型微调与个人网站开发经验。善于从数据中提炼洞察，用可视化讲好故事。",
+      badges: ["Python", "SQL", "Excel", "AI训练师", "HTML/CSS", "数据可视化"],
+      highlights: [
+        { number: "83%", label: "报表自动化效率提升" },
+        { number: "86.5%", label: "图像分类准确率" },
+        { number: "100%", label: "班级活动参与率" },
+        { number: "98%", label: "师生满意度" }
+      ],
+      experience: [
+        {
+          title: "班长团队管理与活动策划",
+          org: "江苏省泰兴中学",
+          date: "2023年11月",
+          details: [
+            "主导班级日常管理及跨部门沟通（教师/学生会/后勤），协调30+人团队完成学期活动排期，活动执行延误率为0",
+            "策划并组织“班级学风建设月”系列活动，参与率100%，班级凝聚力评分位居年级前列"
+          ]
+        }
+      ],
+      projects: [
+        {
+          name: "个人网站开发与运维",
+          tech: ["HTML", "CSS", "JavaScript"],
+          desc: "独立设计并搭建个人品牌网站，包含简历展示、项目作品集、技术博客及数据可视化Demo板块。持续迭代，优化加载性能。",
+          link: "#"
+        },
+        {
+          name: "AI智能训练师 – 图像分类微调",
+          tech: ["Python", "ResNet-50", "迁移学习"],
+          desc: "基于预训练ResNet-50对5000张花卉图片微调，经数据增强与超参数调优，验证集准确率由78.2%提升至86.5%，损失下降30%。获考评官“逻辑清晰、工程规范”评价。",
+          link: "#"
+        },
+        {
+          name: "校运会800米数据分析",
+          tech: ["Python", "Excel", "可视化"],
+          desc: "采集3年历史成绩（120+条），进行排名分布、分段频次及配速分解，输出动态网页报告，被校田径队作为训练参考。",
+          link: "#"
+        }
+      ],
+      skills: [
+        { name: "Python (Pandas/NumPy/Matplotlib)", level: 85 },
+        { name: "SQL 查询与聚合分析", level: 70 },
+        { name: "Excel 高级函数 / 透视表", level: 80 },
+        { name: "HTML / CSS 个人网站开发", level: 75 },
+        { name: "数据清洗与可视化", level: 80 },
+        { name: "AI / 机器学习基础", level: 65 }
+      ],
+      education: {
+        school: "江苏省泰兴中学",
+        major: "统计学（本科在读）",
+        grade: "大一 | 2026年9月 – 2030年6月（预期）",
+        courses: "数学分析、高等代数、概率论基础、统计学导论、Python编程基础",
+        gpa: "【待补】",
+        rank: "【待补】"
+      },
+      certs: [
+        "AI智能训练师（初级/中级） 2026年7月 · 掌握ML基础流程，图像分类实战优秀",
+        "校运会女子800米参赛选手 2023年11月 · 完赛校中游，记录分析训练数据",
+        "优秀学生干部（班长） 2023-2024第一学期 · 活动参与率100%，满意度98%"
+      ]
+    };
+
+    // ---------- 渲染 ----------
+    const main = document.getElementById('mainContent');
+
+    function render() {
+      main.innerHTML = `
+        <!-- Hero -->
+        <section id="hero" class="hero">
+          <div class="hero-grid">
+            <div class="hero-avatar">
+              <img src="logo.jpg" alt="刘岩希个人照片" loading="lazy">
+            </div>
+            <div class="hero-text">
+              <h1>${resume.name}</h1>
+              <div class="subhead">${resume.intent}</div>
+              <p>${resume.summary}</p>
+              <div class="badge-group">${resume.badges.map(b => `<span class="badge">${b}</span>`).join('')}</div>
+              <div class="hero-contact">
+                <span>📞 ${resume.phone}</span>
+                <span>✉️ <span id="emailDisplay">${resume.email}</span> <button class="copy-btn" id="copyEmail">复制</button></span>
+                <a href="#">🐙 ${resume.github}</a>
+                <a href="#">🌐 ${resume.website}</a>
+                <span>📍 ${resume.address}</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Highlights -->
+        <section id="highlights" class="highlights">
+          ${resume.highlights.map(h => `
+            <div class="highlight-card">
+              <div class="number">${h.number}</div>
+              <div class="label">${h.label}</div>
+            </div>
+          `).join('')}
+        </section>
+
+        <!-- Experience Tabs -->
+        <div id="exp" class="tabs-container">
+          <div class="tab-nav" role="tablist">
+            <button role="tab" aria-selected="true" data-tab="exp0" class="active">校园经历</button>
+          </div>
+          <div role="tabpanel" id="panel-exp0" class="tab-panel active">
+            ${resume.experience.map(exp => `
+              <div class="exp-item">
+                <div class="exp-header">
+                  <h3>${exp.title}</h3>
+                  <span class="meta">${exp.org} · ${exp.date}</span>
+                </div>
+                <ul>${exp.details.map(d => `<li>${d}</li>`).join('')}</ul>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <!-- Projects Tabs -->
+        <div id="projects" class="tabs-container">
+          <div class="tab-nav" role="tablist">
+            <button role="tab" aria-selected="true" data-tab="proj0" class="active">项目</button>
+          </div>
+          <div role="tabpanel" id="panel-proj0" class="tab-panel active">
+            <div class="project-grid">
+              ${resume.projects.map(p => `
+                <div class="project-card">
+                  <h4>${p.name}</h4>
+                  <div class="tech">${p.tech.map(t => `<span>${t}</span>`).join('')}</div>
+                  <p>${p.desc}</p>
+                  <a href="${p.link}" style="font-size:0.85rem;font-weight:500;">查看详情 →</a>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+
+        <!-- Skills -->
+        <section id="skills">
+          <div class="section-title"><span></span>技能矩阵</div>
+          <div class="skill-grid">
+            ${resume.skills.map(s => `
+              <div class="skill-item">
+                <div class="skill-label"><span>${s.name}</span><span>${s.level}%</span></div>
+                <div class="skill-bar"><div class="fill" style="width:${s.level}%;"></div></div>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+
+        <!-- Education & Cert -->
+        <section id="edu">
+          <div class="section-title"><span></span>教育·证书</div>
+          <div class="edu-cert">
+            <div class="block">
+              <h3>🎓 教育</h3>
+              <p><strong>${resume.education.school}</strong></p>
+              <p>${resume.education.major}</p>
+              <p>${resume.education.grade}</p>
+              <p>主修：${resume.education.courses}</p>
+              <p>GPA：${resume.education.gpa} · 排名：${resume.education.rank}</p>
+            </div>
+            <div class="block">
+              <h3>📜 证书 & 荣誉</h3>
+              ${resume.certs.map(c => `<p>• ${c}</p>`).join('')}
+              <!-- 证书图片 -->
+              <figure class="cert-thumb">
+                <img src="zhengshu.jpg" alt="AI智能训练师证书" loading="lazy">
+                <figcaption>AI智能训练师 证书</figcaption>
+              </figure>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+    render();
+
+    // ---------- 交互 ----------
+    // 深色模式
+    const themeBtn = document.getElementById('themeToggle');
+    let dark = false;
+    themeBtn.addEventListener('click', ()=>{
+      dark = !dark;
+      document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+      themeBtn.textContent = dark ? '☀️ 浅色' : '🌓 主题';
+    });
+
+    // 打印
+    document.getElementById('printBtn').addEventListener('click', ()=> window.print());
+
+    // 复制邮箱 (防爬: 拼接)
+    document.getElementById('copyEmail')?.addEventListener('click', function(){
+      const user = 'liuyanxi.stats';
+      const domain = 'example.com';
+      const email = user + '@' + domain;
+      navigator.clipboard?.writeText(email).then(()=>{
+        const orig = document.getElementById('emailDisplay').textContent;
+        document.getElementById('emailDisplay').textContent = '✅ 已复制!';
+        setTimeout(()=> document.getElementById('emailDisplay').textContent = orig, 1200);
+      }).catch(()=>{
+        // fallback
+        const inp = document.createElement('input');
+        inp.value = email;
+        document.body.appendChild(inp);
+        inp.select();
+        document.execCommand('copy');
+        inp.remove();
+        document.getElementById('emailDisplay').textContent = '✅ 已复制!';
+        setTimeout(()=> document.getElementById('emailDisplay').textContent = email, 1200);
+      });
+    });
+
+    // Tabs (通用)
+    document.querySelectorAll('.tabs-container').forEach(container => {
+      const nav = container.querySelector('.tab-nav');
+      const btns = nav.querySelectorAll('[role="tab"]');
+      btns.forEach(btn => {
+        btn.addEventListener('click', function(){
+          btns.forEach(b => { b.classList.remove('active'); b.setAttribute('aria-selected','false'); });
+          this.classList.add('active');
+          this.setAttribute('aria-selected','true');
+          const panels = container.querySelectorAll('.tab-panel');
+          panels.forEach(p => p.classList.remove('active'));
+          const target = document.getElementById('panel-' + this.dataset.tab);
+          if(target) target.classList.add('active');
+        });
+      });
+    });
+
+    // 平滑锚点
+    document.querySelectorAll('.nav-links a').forEach(a => {
+      a.addEventListener('click', function(e){
+        e.preventDefault();
+        const id = this.getAttribute('href').substring(1);
+        const el = document.getElementById(id);
+        if(el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+
+  })();
+</script>
+</body>
+</html>
